@@ -1,0 +1,21 @@
+# Wazuh agent for an Unraid tower (host-monitoring).
+# network_mode: host lets the agent reach the manager AND register under the
+# tower's REAL hostname (Tower01, Tower02, ...) with no name override.
+# Read-only host mounts give it file-integrity monitoring of the persistent
+# USB config and host logs. (A containerized agent can't see 100% of the host,
+# but this covers the security-relevant surface on Unraid.)
+services:
+  wazuh.agent:
+    image: wazuh/wazuh-agent:4.14.11
+    container_name: wazuh-agent
+    restart: always
+    network_mode: host
+    pid: host
+    volumes:
+      - wazuh_agent_data:/var/ossec
+      - ./ossec.conf:/wazuh-config-mount/etc/ossec.conf
+      - /boot:/hostfs/boot:ro
+      - /var/log:/hostfs/var/log:ro
+
+volumes:
+  wazuh_agent_data:
