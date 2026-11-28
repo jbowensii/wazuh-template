@@ -1,33 +1,33 @@
 ---
-# This is the internal user database for the OpenSearch Security plugin.
-# Hash passwords with: plugins/opensearch-security/tools/hash.sh
-#
-# WARNING: These are demo hashes from the official Wazuh repo.
-# The setup.sh script will generate new hashes from your .env passwords
-# on first run. If you skip setup.sh, replace these hashes manually.
+# This is the internal user database
+# The hash value is a bcrypt hash and can be generated with plugin/tools/hash.sh
 
 _meta:
   type: "internalusers"
   config_version: 2
 
+# Define your internal users here
+
+## Demo users
+
 admin:
-  hash: "$2y$12$K/SpTnVFG0PkVIYSsEPfru2.GNzmGMVCbhJQ7OiLPqxLKhN0iy73e"
+  hash: "$2y$12$K/SpwjtB.wOHJ/Nc6GVRDuc1h0rM1DfvziFRNPtk27P.c4yDr9njO"
   reserved: true
   backend_roles:
-    - "admin"
+  - "admin"
   description: "Demo admin user"
 
 kibanaserver:
-  hash: "$2y$12$4AcgAt3xwOWadA5s5blL6ev39OXDNhmOesEoo33eZtrq2N0YrU3H."
+  hash: "$2a$12$4AcgAt3xwOWadA5s5blL6ev39OXDNhmOesEoo33eZtrq2N0YrU3H."
   reserved: true
   description: "Demo kibanaserver user"
 
 kibanaro:
-  hash: "$2y$12$JJSXNfTowz7Uu5ttXfeYpeYE0arACvcwlPBStB1F.MI7f0U9Z4DGC"
+  hash: "$2a$12$JJSXNfTowz7Uu5ttXfeYpeYE0arACvcwlPBStB1F.MI7f0U9Z4DGC"
   reserved: false
   backend_roles:
-    - "kibanauser"
-    - "readall"
+  - "kibanauser"
+  - "readall"
   attributes:
     attribute1: "value1"
     attribute2: "value2"
@@ -35,22 +35,22 @@ kibanaro:
   description: "Demo kibanaro user"
 
 logstash:
-  hash: "$2y$12$u1ShR4l4uBS3Pv2BVlru9Oc.5RLWZ9bpg0Uf/X1LQga8hLmC7mmC"
+  hash: "$2a$12$u1ShR4l4uBS3Uv59Pa2y5.1uQuZBrZtmNfqB3iM/.jL0XoV9sghS2"
   reserved: false
   backend_roles:
-    - "logstash"
+  - "logstash"
   description: "Demo logstash user"
 
 readall:
-  hash: "$2y$12$ae4ycwzwvLtZxwZ82RmiEunBbIPiAmGZduBAjKN0TXdwQFtCwARz2"
+  hash: "$2a$12$ae4ycwzwvLtZxwZ82RmiEunBbIPiAmGZduBAjKN0TXdwQFtCwARz2"
   reserved: false
   backend_roles:
-    - "readall"
+  - "readall"
   description: "Demo readall user"
 
 snapshotrestore:
-  hash: "$2y$12$DpwmetHKwgYnorbgdvORCenv4NAK8cPUg8AI6pTLRo8bIz9dg0EuO"
+  hash: "$2y$12$DpwmetHKwgYnorbgdvORCenv4NAK8cPUg8AI6pxLCuWf/ALc0.v7W"
   reserved: false
   backend_roles:
-    - "snapshotrestore"
+  - "snapshotrestore"
   description: "Demo snapshotrestore user"
