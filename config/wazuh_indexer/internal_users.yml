@@ -1,0 +1,56 @@
+---
+# This is the internal user database for the OpenSearch Security plugin.
+# Hash passwords with: plugins/opensearch-security/tools/hash.sh
+#
+# WARNING: These are demo hashes from the official Wazuh repo.
+# The setup.sh script will generate new hashes from your .env passwords
+# on first run. If you skip setup.sh, replace these hashes manually.
+
+_meta:
+  type: "internalusers"
+  config_version: 2
+
+admin:
+  hash: "$2y$12$K/SpTnVFG0PkVIYSsEPfru2.GNzmGMVCbhJQ7OiLPqxLKhN0iy73e"
+  reserved: true
+  backend_roles:
+    - "admin"
+  description: "Demo admin user"
+
+kibanaserver:
+  hash: "$2y$12$4AcgAt3xwOWadA5s5blL6ev39OXDNhmOesEoo33eZtrq2N0YrU3H."
+  reserved: true
+  description: "Demo kibanaserver user"
+
+kibanaro:
+  hash: "$2y$12$JJSXNfTowz7Uu5ttXfeYpeYE0arACvcwlPBStB1F.MI7f0U9Z4DGC"
+  reserved: false
+  backend_roles:
+    - "kibanauser"
+    - "readall"
+  attributes:
+    attribute1: "value1"
+    attribute2: "value2"
+    attribute3: "value3"
+  description: "Demo kibanaro user"
+
+logstash:
+  hash: "$2y$12$u1ShR4l4uBS3Pv2BVlru9Oc.5RLWZ9bpg0Uf/X1LQga8hLmC7mmC"
+  reserved: false
+  backend_roles:
+    - "logstash"
+  description: "Demo logstash user"
+
+readall:
+  hash: "$2y$12$ae4ycwzwvLtZxwZ82RmiEunBbIPiAmGZduBAjKN0TXdwQFtCwARz2"
+  reserved: false
+  backend_roles:
+    - "readall"
+  description: "Demo readall user"
+
+snapshotrestore:
+  hash: "$2y$12$DpwmetHKwgYnorbgdvORCenv4NAK8cPUg8AI6pTLRo8bIz9dg0EuO"
+  reserved: false
+  backend_roles:
+    - "snapshotrestore"
+  description: "Demo snapshotrestore user"
